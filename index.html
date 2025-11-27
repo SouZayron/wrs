@@ -35,7 +35,14 @@
       will-change:transform;
       animation:floatY 4s ease-in-out infinite;
     }
-    .logo-wrap img{width:165px;height:auto;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));}
+
+    /* LOGO 50% MAIOR */
+    .logo-wrap img{
+      width:247px; /* antes: 165px */
+      height:auto;
+      display:block;
+      filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));
+    }
 
     @keyframes floatY{
       0%{transform:translateY(-50%) translateY(-6px)}
@@ -48,6 +55,7 @@
       z-index:2;display:flex;align-items:center;gap:1rem;flex-direction:column;
       text-align:right;pointer-events:auto;
     }
+
     .cta-link{
       font-weight:700;font-size:clamp(18px,3.2vw,36px);letter-spacing:1px;
       text-decoration:none;color:#fff;display:inline-block;
@@ -58,21 +66,25 @@
       display:inline-block;
       animation:loopWave 1.8s ease-in-out infinite;
     }
+
     @keyframes loopWave{
       0%{transform:translateY(0);opacity:1}
       50%{transform:translateY(-6px);opacity:1}
       100%{transform:translateY(0);opacity:1}
     }
 
-    .cta-link:hover{filter:drop-shadow(0 6px 18px rgba(255,255,255,0.12)) saturate(1.1);}
+    .cta-link:hover{
+      filter:drop-shadow(0 6px 18px rgba(255,255,255,0.12)) saturate(1.1);
+    }
 
     .center-content{
       position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
       z-index:2;text-align:center;pointer-events:none;
     }
 
+    /* LOGO 50% MAIOR NO MOBILE */
     @media (max-width:700px){
-      .logo-wrap img{width:80px}
+      .logo-wrap img{width:120px;} /* antes: 80px */
       .right-cta{right:3vw}
     }
   </style>
@@ -85,12 +97,12 @@
 
   <div class="overlay" aria-hidden="true"></div>
 
-  <!-- Left floating logo (UPDATED) -->
+  <!-- LOGO ATUALIZADA -->
   <div class="logo-wrap" aria-hidden="false">
     <img src="https://xatimg.com/image/aqiYQZnylnaX.png" alt="Logo WRS">
   </div>
 
-  <!-- Right animated CTA (UPDATED) -->
+  <!-- CTA ATUALIZADA -->
   <div class="right-cta" aria-hidden="false">
     <a class="cta-link" id="animated-link" href="https://xat.com/wrs" target="_blank" rel="noopener noreferrer" aria-label="Visitar xat.com/wrs"></a>
   </div>
@@ -99,7 +111,7 @@
 
   <script>
     (function(){
-      const raw = 'xat.com/wrs'; // UPDATED
+      const raw = 'xat.com/wrs';
       const container = document.getElementById('animated-link');
       container.innerHTML = '';
       for (let i = 0; i < raw.length; i++){
@@ -120,6 +132,7 @@
           s.style.animationDelay = (idx * 40) + 'ms';
         });
       });
+
       container.addEventListener('mouseleave', () => {
         hovering = false;
         const spans = container.querySelectorAll('span');
