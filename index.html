@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MixHits — One Page</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;}
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      overflow:hidden;
+      background:#000;
+      color:#fff;
+    }
+
+    .bg-video{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      z-index:0;
+      filter:brightness(.6) saturate(1.05);
+    }
+
+    .overlay{
+      position:fixed;inset:0;z-index:1;pointer-events:none;
+      background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.35));
+    }
+
+    .logo-wrap{
+      position:fixed;left:8vw;top:50%;transform:translateY(-50%);
+      z-index:2;display:flex;align-items:center;gap:.5rem;
+      will-change:transform;
+      animation:floatY 4s ease-in-out infinite;
+    }
+    .logo-wrap img{width:165px;height:auto;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));}
+
+    @keyframes floatY{
+      0%{transform:translateY(-50%) translateY(-6px)}
+      50%{transform:translateY(-50%) translateY(6px)}
+      100%{transform:translateY(-50%) translateY(-6px)}
+    }
+
+    .right-cta{
+      position:fixed;right:4vw;top:50%;transform:translateY(-50%);
+      z-index:2;display:flex;align-items:center;gap:1rem;flex-direction:column;
+      text-align:right;pointer-events:auto;
+    }
+    .cta-link{
+      font-weight:700;font-size:clamp(18px,3.2vw,36px);letter-spacing:1px;
+      text-decoration:none;color:#fff;display:inline-block;
+      transform-origin:right center;
+    }
+
+    .cta-link span{
+      display:inline-block;
+      animation:loopWave 1.8s ease-in-out infinite;
+    }
+    @keyframes loopWave{
+      0%{transform:translateY(0);opacity:1}
+      50%{transform:translateY(-6px);opacity:1}
+      100%{transform:translateY(0);opacity:1}
+    }
+
+    .cta-link:hover{filter:drop-shadow(0 6px 18px rgba(255,255,255,0.12)) saturate(1.1);}
+
+    .center-content{
+      position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+      z-index:2;text-align:center;pointer-events:none;
+    }
+
+    @media (max-width:700px){
+      .logo-wrap img{width:80px}
+      .right-cta{right:3vw}
+    }
+  </style>
+</head>
+<body>
+
+  <video class="bg-video" autoplay muted loop playsinline preload="auto">
+    <source src="https://cdn.pixabay.com/video/2018/11/22/19478-302627965_large.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay" aria-hidden="true"></div>
+
+  <!-- Left floating logo (UPDATED) -->
+  <div class="logo-wrap" aria-hidden="false">
+    <img src="https://xatimg.com/image/aqiYQZnylnaX.png" alt="Logo WRS">
+  </div>
+
+  <!-- Right animated CTA (UPDATED) -->
+  <div class="right-cta" aria-hidden="false">
+    <a class="cta-link" id="animated-link" href="https://xat.com/wrs" target="_blank" rel="noopener noreferrer" aria-label="Visitar xat.com/wrs"></a>
+  </div>
+
+  <div class="center-content" style="pointer-events:none;"></div>
+
+  <script>
+    (function(){
+      const raw = 'xat.com/wrs'; // UPDATED
+      const container = document.getElementById('animated-link');
+      container.innerHTML = '';
+      for (let i = 0; i < raw.length; i++){
+        const ch = raw[i];
+        const span = document.createElement('span');
+        span.textContent = ch;
+        span.style.animationDelay = (i * 60) + 'ms';
+        container.appendChild(span);
+      }
+
+      let hovering = false;
+      container.addEventListener('mouseenter', () => {
+        if (hovering) return; hovering = true;
+        const spans = container.querySelectorAll('span');
+        spans.forEach((s, idx) => {
+          s.style.animation = 'letterIn 600ms cubic-bezier(.2,.8,.2,1) forwards';
+          s.style.transformOrigin = 'center bottom';
+          s.style.animationDelay = (idx * 40) + 'ms';
+        });
+      });
+      container.addEventListener('mouseleave', () => {
+        hovering = false;
+        const spans = container.querySelectorAll('span');
+        spans.forEach((s) => {
+          s.style.animation = '';
+          s.style.opacity = 1;
+          s.style.transform = 'none';
+        });
+      });
+
+      container.addEventListener('focus', () => {
+        const spans = container.querySelectorAll('span');
+        spans.forEach((s, idx) => {
+          s.style.animation = 'letterIn 600ms cubic-bezier(.2,.8,.2,1) forwards';
+          s.style.animationDelay = (idx * 40) + 'ms';
+        });
+      });
+    })();
+
+    window.addEventListener('touchmove', function(e){ e.preventDefault(); }, {passive:false});
+  </script>
+</body>
+</html>
